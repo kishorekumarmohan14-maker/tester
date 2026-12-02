@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Testing App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2.2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    h2 {
+      color: #1f2937;
+      margin-bottom: 0.6rem;
+      font-size: 1.5rem;
+    }
+
+    p {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1rem;
+    }
+
+    input[type="password"]:focus,
+    textarea:focus {
+      border-color: #ec4899;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ec4899;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #db2777;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.875rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* Level 1 Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Level 3 Yes/No Grid */
+    .yesno-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+
+    .option-btn {
+      background-color: #fdf2f8;
+      color: #be185d;
+      border: 2px solid #fbcfe8;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover,
+    .option-btn.active {
+      background-color: #ec4899;
+      color: #ffffff;
+      border-color: #ec4899;
+    }
+
+    /* Response Box Styling */
+    .response-box {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 16px;
+      border-radius: 12px;
+      background-color: #fdf2f8;
+      border: 2px dashed #f472b6;
+      color: #9d174d;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.5;
+      animation: popIn 0.3s ease;
+    }
+
+    #others-section {
+      display: none;
+      margin-top: 1rem;
+      text-align: left;
+    }
+
+    #others-section label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+
+    .next-level-btn {
+      display: none;
+      margin-top: 1.2rem;
+      background-color: #7c3aed;
+    }
+
+    .next-level-btn:hover {
+      background-color: #6d28d9;
+    }
+
+    /* Level 2: Love Testing Quiz Styling */
+    .quiz-block {
+      text-align: left;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .quiz-block:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #374151;
+      transition: all 0.2s;
+    }
+
+    .radio-label:hover {
+      background-color: #fdf2f8;
+      border-color: #fbcfe8;
+    }
+
+    .radio-label input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #ec4899;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Quiz Result Box */
+    #quiz-result {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.2rem;
+      border-radius: 12px;
+      background-color: #f9fafb;
+      border: 2px solid #e5e7eb;
+      text-align: left;
+      animation: popIn 0.3s ease;
+    }
+
+    .score-banner {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #db2777;
+      background-color: #fdf2f8;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px dashed #f472b6;
+    }
+
+    .correct-answers-list {
+      font-size: 0.92rem;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    .correct-answers-list h4 {
+      color: #111827;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Hide screens initially */
+    #app-screen,
+    #level2-screen,
+    #level3-screen {
+      display: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PASSCODE SCREEN -->
+  <div id="lock-screen" class="card">
+    <h2>Secret Entry</h2>
+    <p>Please enter the secret code to continue.</p>
+    
+    <form id="code-form">
+      <input type="password" id="code-input" placeholder="Enter the code..." required autocomplete="off">
+      <button type="submit">Unlock</button>
+    </form>
+    
+    <p id="error-text" class="error-msg">Wrong code! Try again.</p>
+  </div>
+
+  <!-- 2. LEVEL 1: QUESTION SCREEN -->
+  <div id="app-screen" class="card">
+    <h2>How much do you like Kishore?</h2>
+    <p>Choose an option below:</p>
+
+    <div class="options-grid">
+      <button type="button" class="option-btn l1-btn" onclick="selectOption('50', this)">50%</button>
+      <button type="button" class="option-btn l1-btn" onclick="selectOption('75', this)">75%</button>
+      <button type="button" class="option-btn l1-btn" onclick="selectOption('100', this)">100%</button>
+      <button type="button" class="option-btn l1-btn" onclick="selectOption('others', this)">Others</button>
+    </div>
+
+    <div id="others-section">
+      <label for="opinion-input">Write your opinion:</label>
+      <textarea id="opinion-input" rows="3" placeholder="Type your opinion here..."></textarea>
+      <button type="button" onclick="submitOpinion()">Submit Opinion</button>
+    </div>
+
+    <div id="response-box" class="response-box"></div>
+
+    <button type="button" id="next-level-btn" class="next-level-btn" onclick="goToLevel2()">Go to Next Level &rarr;</button>
+  </div>
+
+  <!-- 3. LEVEL 2: LOVE TESTING QUIZ -->
+  <div id="level2-screen" class="card">
+    <h2>Love Testing</h2>
+    <p>Answer these 3 questions about Kishore!</p>
+
+    <form id="quiz-form">
+      <!-- Question 1 -->
+      <div class="quiz-block">
+        <div class="quiz-question">1. What food does Kishore like?</div>
+        <label class="radio-label"><input type="radio" name="q1" value="biriyani"> Biriyani</label>
+        <label class="radio-label"><input type="radio" name="q1" value="dates"> Dates</label>
+        <label class="radio-label"><input type="radio" name="q1" value="noodles"> Noodles</label>
+        <label class="radio-label"><input type="radio" name="q1" value="parotta"> Parotta</label>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="quiz-block">
+        <div class="quiz-question">2. What does Kishore like very much?</div>
+        <label class="radio-label"><input type="radio" name="q2" value="watching movies"> Watching movies</label>
+        <label class="radio-label"><input type="radio" name="q2" value="spend time with u"> Spend time with u</label>
+        <label class="radio-label"><input type="radio" name="q2" value="playing cricket"> Playing cricket</label>
+        <label class="radio-label"><input type="radio" name="q2" value="watching pets"> Watching pets</label>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="quiz-block">
+        <div class="quiz-question">3. What thing that Kishore likes you very much?</div>
+        <label class="radio-label"><input type="radio" name="q3" value="my dressings"> My dressings</label>
+        <label class="radio-label"><input type="radio" name="q3" value="my care"> My care</label>
+        <label class="radio-label"><input type="radio" name="q3" value="my character"> My character</label>
+        <label class="radio-label"><input type="radio" name="q3" value="my anger"> My anger</label>
+      </div>
+
+      <button type="submit">Submit Answers</button>
+    </form>
+
+    <!-- Quiz Results & Correct Answers -->
+    <div id="quiz-result">
+      <div id="score-banner" class="score-banner"></div>
+      <div class="correct-answers-list">
+        <h4>Correct Answers:</h4>
+        <p style="margin-bottom: 0;">
+          <strong>1.</strong> Biriyani<br>
+          <strong>2.</strong> Spend time with me<br>
+          <strong>3.</strong> My character
+        </p>
+      </div>
+      <button type="button" id="to-level3-btn" class="next-level-btn" style="display: block;" onclick="goToLevel3()">Go to Next Level &rarr;</button>
+    </div>
+  </div>
+
+  <!-- 4. LEVEL 3: MARRIAGE QUESTION -->
+  <div id="level3-screen" class="card">
+    <h2>Will you marry Kishore?</h2>
+    <p>Choose your answer:</p>
+
+    <div class="yesno-grid">
+      <button type="button" class="option-btn l3-btn" onclick="selectMarryOption('yes', this)">Yes</button>
+      <button type="button" class="option-btn l3-btn" onclick="selectMarryOption('no', this)">No</button>
+    </div>
+
+    <div id="marry-response-box" class="response-box"></div>
+  </div>
+
+  <script>
+    const SECRET_CODE = "madam";
+    const codeForm = document.getElementById("code-form");
+    const codeInput = document.getElementById("code-input");
+    const errorText = document.getElementById("error-text");
+    const lockScreen = document.getElementById("lock-screen");
+    const appScreen = document.getElementById("app-screen");
+    const level2Screen = document.getElementById("level2-screen");
+    const level3Screen = document.getElementById("level3-screen");
+    const othersSection = document.getElementById("others-section");
+    const responseBox = document.getElementById("response-box");
+    const opinionInput = document.getElementById("opinion-input");
+    const nextLevelBtn = document.getElementById("next-level-btn");
+    const quizForm = document.getElementById("quiz-form");
+    const quizResult = document.getElementById("quiz-result");
+    const scoreBanner = document.getElementById("score-banner");
+    const marryResponseBox = document.getElementById("marry-response-box");
+
+    // Step 1: Secret Code Validation
+    codeForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const enteredCode = codeInput.value.trim().toLowerCase();
+
+      if (enteredCode === SECRET_CODE) {
+        errorText.style.display = "none";
+        lockScreen.style.display = "none";
+        appScreen.style.display = "block";
+      } else {
+        errorText.style.display = "block";
+        codeInput.value = "";
+        codeInput.focus();
+      }
+    });
+
+    // Step 2: Level 1 Options
+    function selectOption(choice, clickedBtn) {
+      document.querySelectorAll(".l1-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      othersSection.style.display = "none";
+      responseBox.style.display = "none";
+      nextLevelBtn.style.display = "none";
+
+      if (choice === "50") {
+        showMessage("adi paavi eruma maduuuu");
+      } else if (choice === "75") {
+        showMessage("hmmm ok ok");
+      } else if (choice === "100") {
+        showMessage("love you di pondatiiiiii");
+      } else if (choice === "others") {
+        othersSection.style.display = "block";
+        opinionInput.value = "";
+        opinionInput.focus();
+      }
+    }
+
+    function submitOpinion() {
+      const opinion = opinionInput.value.trim();
+      if (opinion === "") {
+        alert("Please write your opinion first!");
+        opinionInput.focus();
+        return;
+      }
+      showMessage("wowww");
+    }
+
+    function showMessage(text) {
+      responseBox.textContent = text;
+      responseBox.style.display = "block";
+      nextLevelBtn.style.display = "block";
+    }
+
+    // Transition to Level 2
+    function goToLevel2() {
+      appScreen.style.display = "none";
+      level2Screen.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Step 3: Level 2 Love Testing Evaluation
+    quizForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+
+      if (!q1 || !q2 || !q3) {
+        alert("Please answer all 3 questions before submitting!");
+        return;
+      }
+
+      let score = 0;
+      if (q1.value === "biriyani") score++;
+      if (q2.value === "spend time with u") score++;
+      if (q3.value === "my character") score++;
+
+      let resultText = "";
+      if (score === 3) {
+        resultText = "Love Percent: 100+%";
+      } else if (score === 2) {
+        resultText = "Love Percent: 80%";
+      } else if (score === 1) {
+        resultText = "Love Percent: 30%";
+      } else {
+        resultText = "verry verry poor";
+      }
+
+      scoreBanner.textContent = resultText;
+      quizResult.style.display = "block";
+      quizResult.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Transition to Level 3
+    function goToLevel3() {
+      level2Screen.style.display = "none";
+      level3Screen.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Step 4: Level 3 Marriage Question
+    function selectMarryOption(choice, clickedBtn) {
+      document.querySelectorAll(".l3-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      if (choice === "yes") {
+        marryResponseBox.textContent = "i love you di pondati enna eppaum vitradha na onaku mattum thaan";
+      } else if (choice === "no") {
+        marryResponseBox.textContent = "mm seri ma nee onaku pudicha maari irrundhuko. nee batharamaa irundha podhum.";
+      }
+
+      marryResponseBox.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
